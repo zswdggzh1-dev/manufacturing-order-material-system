@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>订单与物料管理系统 · 模拟数据演示</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+          <div class="brand-title">订单物料管理</div>
+          <div class="brand-sub">v1.0 · 模拟数据演示</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <div class="nav-group">工作视图</div>
+        <button class="nav-item active" data-view="dashboard"><span class="ico">▦</span>概览看板</button>
+        <button class="nav-item" data-view="orders"><span class="ico">▤</span>订单管理</button>
+        <button class="nav-item" data-view="requirements"><span class="ico">∑</span>需求与缺料</button>
+        <button class="nav-item" data-view="inventory"><span class="ico">▣</span>库存与流水</button>
+        <button class="nav-item" data-view="plans"><span class="ico">◷</span>交付计划</button>
+
+        <div class="nav-group">基础资料</div>
+        <button class="nav-item" data-view="products"><span class="ico">◇</span>产品</button>
+        <button class="nav-item" data-view="materials"><span class="ico">◈</span>物料</button>
+        <button class="nav-item" data-view="bom"><span class="ico">☰</span>物料清单 BOM</button>
+
+        <div class="nav-group">数据与说明</div>
+        <button class="nav-item" data-view="export"><span class="ico">⇩</span>查询与导出</button>
+        <button class="nav-item" data-view="about"><span class="ico">ⓘ</span>边界与规则</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="mock-pill">● 全部业务数据为模拟数据</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="page-title" id="pageTitle">概览看板</div>
+          <div class="page-sub" id="pageSub">订单 — 需求 — 库存 — 交付 全链路状态一屏掌握</div>
+        </div>
+        <div class="top-actions">
+          <button class="btn ghost" data-action="reset">重置模拟数据</button>
+          <button class="btn primary" data-action="refresh">刷新数据</button>
+        </div>
+      </header>
+
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modalTitle">编辑</h3>
+        <button class="icon-btn" data-action="close-modal" aria-label="关闭">×</button>
+      </div>
+      <form id="modalForm"></form>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

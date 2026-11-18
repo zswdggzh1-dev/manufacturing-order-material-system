@@ -1,0 +1,17 @@
+{
+  "name": "manufacturing-order-material-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "模拟制造业订单与物料管理小系统（全部业务数据均为模拟数据）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test scripts/test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
