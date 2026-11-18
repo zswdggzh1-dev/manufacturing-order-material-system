@@ -131,7 +131,7 @@ function viewDashboard() {
   const ob = d.ordersByStatus || {}, pb = d.plansByStatus || {};
   const dist = (map, labels) => Object.entries(map).map(([k, v]) => {
     const max = Math.max(1, ...Object.values(map));
-    const color = k === 'delayed' ? '#dc2626' : k === 'completed' || k === 'done' ? '#16a34a' : k === 'confirmed' || k === 'in_progress' ? '#2563eb' : '#94a3b8';
+    const color = k === 'delayed' ? 'var(--danger)' : k === 'completed' || k === 'done' ? 'var(--ok)' : k === 'confirmed' || k === 'in_progress' ? 'var(--primary)' : '#4a5c64';
     return `<div class="dist-row"><span class="dist-label">${labels[k] || k}</span>
       <span class="dist-track"><span class="dist-fill" style="display:block;width:${(v / max) * 100}%;background:${color}"></span></span>
       <span class="dist-count mono">${v}</span></div>`;
@@ -233,7 +233,7 @@ function viewRequirements() {
     </div>
     <div class="grid grid-2">
       ${card('缺料清单', tbl(['订单号', '交期', '物料', '名称', '需求', '已分配', '缺料'],
-        shortages.map((s) => `<tr><td class="mono">${esc(s.order_no)}</td><td class="mono">${esc(s.due_date)}</td>
+        shortages.map((s) => `<tr><td class="mono nowrap">${esc(s.order_no)}</td><td class="mono nowrap">${esc(s.due_date)}</td>
           <td class="mono">${esc(s.material_code)}</td><td>${esc(s.material_name)}</td>
           <td class="right mono">${num(s.required_qty)}</td><td class="right mono">${num(s.allocated_qty)}</td>
           <td class="right mono" style="color:var(--danger);font-weight:700">${num(s.shortage_qty)}</td></tr>`).join(''),
@@ -253,7 +253,7 @@ function viewRequirements() {
         <span class="muted">共 ${list.length} 条</span>
       </div>
       ${tbl(['订单号', '客户', '物料', '名称', '单位', '实物库存', '毛需求', '已分配', '缺料'],
-        list.map((r) => `<tr><td class="mono">${esc(r.order_no)}</td><td>${esc(r.customer)}</td>
+        list.map((r) => `<tr><td class="mono nowrap">${esc(r.order_no)}</td><td>${esc(r.customer)}</td>
           <td class="mono">${esc(r.material_code)}</td><td>${esc(r.material_name)}</td><td>${esc(r.unit)}</td>
           <td class="right mono">${num(r.on_hand)}</td><td class="right mono">${num(r.required_qty)}</td>
           <td class="right mono">${num(r.allocated_qty)}</td>

@@ -73,7 +73,7 @@ PORT=8080 node --no-warnings server.js      # 自定义端口
 │   └── api.js                业务 API、状态流转、看板聚合、CSV 导出
 ├── public/
 │   ├── index.html            单页应用外壳
-│   ├── styles.css            浅色主题样式
+│   ├── styles.css            深色主题样式（CSS 变量集中管理）
 │   └── app.js                前端交互与视图渲染
 ├── scripts/
 │   ├── seed.js               模拟数据初始化（可重复执行）
